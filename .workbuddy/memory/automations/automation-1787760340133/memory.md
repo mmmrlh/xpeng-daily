@@ -2,6 +2,24 @@
 
 ## 执行历史
 
+### 2026-12-01 07:30（⚠️ 同步+提交成功，**推送失败：直连 443 不通 + Clash 未启动，线上仍停在 11-29**）
+- 首查积压：本地 HEAD = 远程 `refs/heads/main`（API 查得）= `129e6a4` → 无积压
+- deploy.py：🆕 新增 `小鹏运营日报_2026-11-30.html`（上游 12-01 生成），data.json → **134 日报 + 5 月报 = 139 份**（最新 2026-11-30）
+- git：变更 2 files，448 insertions；commit `9b64158`「更新日报 2026-11-30」**仅在本地**
+- ❌ 直连 push 失败：`Failed to connect to github.com:443 after 21120 ms`（unset 6 条代理 + store 凭据仍失败）
+- ❌ 回退代理亦失败：`127.0.0.1:7890` 未监听、无 clash / verge / sing-box 进程（`curl -x` 返回 000 / exit 7）
+- ✅ 网络诊断（关键结论，与历史"直连正常"记录不符）：
+  - `api.github.com` = **200 / 0.31s** ✅；`raw.githubusercontent.com` = 200 ✅；`codeload.github.com` = 301 ✅
+  - `xpeng-report-dashboard.pages.dev` = 200 ✅
+  - **`github.com` = 000（20s 超时）**，且 `140.82.112.3` / `113.3` / `114.3` / `20.205.243.166` 四个 IP 全部超时
+  - 判定：**仅 github.com（git HTTPS 端点）被阻断**，不是 DNS、不是凭据、不是 Clash
+  - 扫过本机全部本地监听端口（10000/18488/3355/4658/4709/4743/4749/1025 等）均非可用代理
+- ❌ 验证未通过：CF Pages data.json = HTTP 200 / **138 条 / 最新 2026-11-29**（未更新，符合预期）
+- 📌 **用户待办（二选一）**
+  1. **启动 Clash（开 7890）**，再执行 `git -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 -c credential.helper= -c credential.helper=store -c credential.interactive=false -c credential.modalPrompt=false push origin main` 推送 `9b64158`；**勿重跑 deploy.py**
+  2. 或用 SSH 推送（`git@github.com:mmmrlh/xpeng-daily.git`，需确认 22 端口是否同样被阻断）
+- 📌 **新教训**：诊断时**必须分别测 `github.com` 与 `api.github.com`**——前者挂、后者通，说明是 git 端点被阻断，而非整个 GitHub 不可达，可直接排除凭据问题，省掉一整轮排查
+
 ### 2026-11-30 07:30（✅ 全链路成功）
 - deploy.py：🆕 新增 `小鹏运营日报_2026-11-29.html`（66,557 bytes，上游 11-30 06:03 生成），data.json → **133 日报 + 5 月报 = 138 份**（最新 2026-11-29）
 - git：变更 3 files，456 insertions；commit `ca96575`「更新日报 2026-11-29」
