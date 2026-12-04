@@ -954,3 +954,10 @@
 - push：清空 6 条代理环境变量后经 127.0.0.1:7890 推送成功（0c99acd..2c0a2e4），credential 用 wincred 无人值守
 - 验证：Cloudflare Pages data.json 最新日期 = 2026-09-02 ✅（等待约 45 秒后部署生效）
 - 备注：Windows 推送需加 `-c credential.helper= -c credential.helper=wincred -c credential.interactive=false -c credential.modalPrompt=false`，否则 GCM 弹窗挂起
+
+### 2026-12-04（运行成功）
+- deploy.py：新增 小鹏运营日报_2026-12-03.html，data.json 更新（137 日报+5 月报=142 份）
+- git：有变更，commit `30e5f50` "更新日报 2026-12-03"（2 files）
+- push：清空 6 条代理环境变量后直连 store 凭据推送成功（a415cd5..30e5f50），未回退代理
+- 验证：Cloudflare Pages data.json 最新日期 = 2026-12-03 ✅（第 2 次轮询生效，约 20-30 秒）；日报 HTML 跟随重定向后 200
+- 备注：当日（12-04）日报尚未生成，属正常；12-03 日报正常入库
