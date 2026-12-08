@@ -992,3 +992,11 @@
 - deploy.py：新增 小鹏运营日报_2026-12-06.html，data.json 更新（140 日报+5 月报=145 份）
 - git：commit `dff7ccb` "更新日报 2026-12-06"（3 files），直连 store 凭据推送成功（3b3211e..dff7ccb）
 - 验证：Cloudflare Pages data.json 最新 = 2026-12-06，145 份，第 1 次轮询（约 15 秒）生效 ✅
+
+### 2026-12-08（运行成功，⚠️推送遇间歇性波动已重试成功）
+- deploy.py：新增 小鹏运营日报_2026-12-07.html，data.json 更新（141 日报+6 月报=147 份）
+- git：commit `cb32eb2` "更新日报 2026-12-07"（3 files，含 automation memory 遗留条目）
+- push：清空 6 条代理环境变量后直连 store 凭据推送；**首次 push 报 `Recv failure: Connection was reset`，重试 2 次均报 `Failed to connect to github.com:443 after 21096ms`**；诊断发现 ls-remote(GET)、curl https://github.com 均正常（HTTP 200, 0.1s），全局无代理残留 → 属间歇性网络波动；第 4 次 push 成功（9cf1ffe..cb32eb2）
+- 备注：代理回退方案不可用——Clash 未启动、7890 无监听（netstat + tasklist 均无）。直连 POST 偶发失败时不要急着回退代理，先 curl/ls-remote 验证连通性， multiples 重试即可
+- 验证：Cloudflare Pages data.json 最新 = 2026-12-07 ✅，147 份；第 1 次轮询仍为 12-06（146 份，部署延迟），等待 30s 后第 2 次生效；curl -L -o 当前目录临时文件方案正常
+- 工作区已干净（git status 空），线上与本地一致
