@@ -1005,4 +1005,11 @@
 - git：有变更，commit `1a61ed5` "更新日报 2026-12-08"（4 files，含昨日遗留的 2026-12-08.md + automation memory.md）
 - push：清空 6 条代理环境变量后直连 store 凭据推送成功（cb32eb2..1a61ed5），首次即成功，未回退代理
 - 验证：Cloudflare Pages data.json 最新 = 2026-12-08 ✅，148 份；第 1 次轮询仍为 12-07（部署延迟），第 2 次轮询（约 20s）生效；curl -L -o 当前目录临时文件方案正常
+
+### 2026-12-10（运行成功，⚠️直连波动重试 3 次）
+- deploy.py：新增 小鹏运营日报_2026-12-09.html，data.json 更新（143 日报+6 月报=149 份）
+- git：有变更，commit `15f9f0d` "更新日报 2026-12-09"（3 files，含昨日遗留的 automation memory.md）
+- push：清空 6 条代理变量后直连 store 凭据推送；**首次 `Connection was reset`，诊断 curl 直连 github.com 挂起 4 分钟无响应（已 TaskStop 终止），netstat 7890 仅 CLOSE_WAIT/FIN_WAIT_2 残留、无 LISTENING、tasklist 无 Clash 进程→代理回退不可用**；带 `timeout 50` + `http.lowSpeedLimit=1000/lowSpeedTime=15` 保护重试，第 3 次成功（1a61ed5..15f9f0d）
+- 验证：Cloudflare Pages data.json 最新 = 2026-12-09 ✅，149 份；第 1 次轮询仍为 12-08（148 份，部署延迟），等待 30s 加时间戳参数后第 2 次生效
+- 经验：直连整体不通时 curl 用 `--max-time` 防挂起、git push 用 `timeout` + lowSpeed 参数防卡死；代理未启动时切勿回退；间歇性波动 multiples 重试即可（本次 3 次）
 - 工作区已干净（git status 空），线上与本地一致
