@@ -1019,3 +1019,10 @@
 - git：有变更，commit `73f4347` "更新日报 2026-12-10"（3 files，含昨日遗留的 automation memory.md）
 - push：清空 6 条代理变量后直连 store 凭据推送成功（15f9f0d..73f4347），首次即成功，未回退代理；带 timeout 90 + lowSpeed 1000/15 保护
 - 验证：Cloudflare Pages data.json 最新日期 = 2026-12-10 ✅，150 份；第 1 次轮询仍为 12-09（部署延迟），sleep 35s 加时间戳参数后第 2 次生效；curl 前 unset 6 条代理变量正常
+
+### 2026-12-12（运行成功）
+- deploy.py：新增 小鹏运营日报_2026-12-11.html，data.json 更新（145 日报+6 月报=151 份）
+- git：有变更，commit `d2a4042` "更新日报 2026-12-11"（3 files，含昨日遗留的 automation memory.md）
+- push：清空 6 条代理变量后直连 store 凭据推送成功（73f4347..d2a4042），首次即成功，未回退代理；带 timeout 90 + lowSpeed 1000/15 保护
+- 验证：Cloudflare Pages data.json 最新日期 = 2026-12-11 ✅，151 份；第 1 次轮询仍为 12-10（150 份，部署延迟），sleep 30s 加时间戳参数后第 2 次生效；curl 前 unset 6 条代理变量正常
+- 工作区已干净（git status 空），线上与本地一致
