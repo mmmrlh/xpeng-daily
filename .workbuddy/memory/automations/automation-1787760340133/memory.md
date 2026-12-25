@@ -2,6 +2,14 @@
 
 ## 执行历史
 
+### 2026-12-25 07:30（✅ **全链路一次成功，直连一次成功，无重试**）
+- 首查积压：本地 HEAD = 远程 main = `fefbf18`「更新日报 2026-12-23」→ 无积压；工作区仅 automation memory 变更；`~/.git-credentials` 67 bytes 正常；无残留代理环境变量
+- deploy.py：🆕 新增 `小鹏运营日报_2026-12-24.html`（74,120 bytes），data.json → **158 日报 + 6 月报 = 164 份**（最新 2026-12-24）
+- git：3 files / 456 insertions（data.json + 新日报 + automation memory）；commit `247ba62`「更新日报 2026-12-24」
+- ✅ 直连 push **一次成功**（套 `timeout 90`）：`fefbf18..247ba62 main -> main`（unset 6 代理 + store 凭据，未走 7890）
+- ✅ 验证通过：CF Pages 第 1 轮仍旧 163 条/12-23，**第 2 轮生效 164 条 / 最新 2026-12-24**；日报页 HTTP 200 / 74,120 bytes 与本地一致
+- 📌 本地 HEAD = 远程 main = `247ba62`，临时验证文件已清理，工作区干净
+
 ### 2026-12-24 07:30（✅ **全链路一次成功，直连一次成功，无重试**）
 - 首查积压：本地 HEAD = 远程 main = `f86334e`「更新日报 2026-12-22」→ 无积压；工作区仅 automation memory 变更；`~/.git-credentials` 67 bytes 正常；无残留代理环境变量
 - deploy.py：🆕 新增 `小鹏运营日报_2026-12-23.html`（73,844 bytes），data.json → **157 日报 + 6 月报 = 163 份**（最新 2026-12-23）
